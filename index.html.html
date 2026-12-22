@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurante Las Lomas de Berleo | Menú Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #f5efe4;
+      --card-beige: #f0e8da;
+      --card-border: #e5dac7;
+      --terracotta: #d45a28;
+      --terracotta-dark: #b8491d;
+      --text-main: #2d241e;
+      --text-muted: #6c5f55;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-image: radial-gradient(rgba(130, 105, 75, 0.05) 1px, transparent 0);
+      background-size: 16px 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .banner-entradas {
+      background: linear-gradient(135deg, rgba(46, 28, 16, 0.88), rgba(102, 52, 20, 0.78)),
+                  radial-gradient(circle at 25% 35%, #d45a28 0%, transparent 60%);
+    }
+    .banner-desayunos {
+      background: linear-gradient(135deg, rgba(58, 34, 18, 0.88), rgba(128, 72, 24, 0.8)),
+                  radial-gradient(circle at 75% 40%, #e09f3e 0%, transparent 60%);
+    }
+    .banner-corrientes {
+      background: linear-gradient(135deg, rgba(42, 30, 20, 0.9), rgba(92, 46, 24, 0.82)),
+                  radial-gradient(circle at 50% 20%, #b5651d 0%, transparent 65%);
+    }
+    .banner-fuertes {
+      background: linear-gradient(135deg, rgba(35, 22, 18, 0.92), rgba(98, 38, 20, 0.82)),
+                  radial-gradient(circle at 20% 80%, #d45a28 0%, transparent 55%);
+    }
+    .banner-especiales {
+      background: linear-gradient(135deg, rgba(28, 24, 22, 0.92), rgba(118, 42, 18, 0.82)),
+                  radial-gradient(circle at 80% 20%, #d45a28 0%, transparent 55%);
+    }
+    .banner-picadas {
+      background: linear-gradient(135deg, rgba(48, 24, 14, 0.9), rgba(122, 46, 18, 0.82)),
+                  radial-gradient(circle at 40% 70%, #e07a5f 0%, transparent 60%);
+    }
+    .banner-pequenos {
+      background: linear-gradient(135deg, rgba(52, 36, 24, 0.88), rgba(126, 78, 38, 0.8)),
+                  radial-gradient(circle at 60% 30%, #f4a261 0%, transparent 60%);
+    }
+    .banner-bebidas {
+      background: linear-gradient(135deg, rgba(28, 42, 34, 0.9), rgba(56, 86, 56, 0.82)),
+                  radial-gradient(circle at 70% 50%, #d45a28 0%, transparent 65%);
+    }
+
+    .dish-card {
+      background-color: var(--card-beige);
+      border: 1px solid var(--card-border);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .dish-card:active { transform: scale(0.98); }
+    .dish-card:hover { box-shadow: 0 6px 16px rgba(72, 48, 24, 0.09); }
+
+    body.edit-mode .dish-card {
+      outline: 2px dashed rgba(212, 90, 40, 0.55);
+      outline-offset: -3px;
+    }
+
+    .tab-btn { position: relative; transition: color 0.15s ease; }
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background-color: var(--text-main);
+      transform: scaleX(0);
+      transition: transform 0.2s ease;
+      border-radius: 3px 3px 0 0;
+    }
+    .tab-btn.active { color: var(--text-main); font-weight: 700; }
+    .tab-btn.active::after { transform: scaleX(1); }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-4{bottom:1rem}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.right-4{right:1rem}.right-5{right:1.25rem}.top-0{top:0px}.top-4{top:1rem}.-top-2\.5{top:-0.625rem}.right-2{right:0.5rem}.top-2{top:0.5rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-1\.5{margin-top:0.375rem;margin-bottom:0.375rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.ml-3{margin-left:0.75rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.mt-5{margin-top:1.25rem}.mb-3\.5{margin-bottom:0.875rem}.mb-4{margin-bottom:1rem}.mt-1\.5{margin-top:0.375rem}.ml-2{margin-left:0.5rem}.line-clamp-1{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-14{height:3.5rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-20{height:5rem}.h-full{height:100%}.max-h-\[60vh\]{max-height:60vh}.min-h-screen{min-height:100vh}.w-14{width:3.5rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-\[95vw\]{max-width:95vw}.max-w-lg{max-width:32rem}.flex-1{flex:1 1 0%}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.scroll-mt-16{scroll-margin-top:4rem}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.divide-x > :not([hidden]) ~ :not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px * var(--tw-divide-x-reverse));border-left-width:calc(1px * calc(1 - var(--tw-divide-x-reverse)))}.divide-white\/30 > :not([hidden]) ~ :not([hidden]){border-color:rgb(255 255 255 / 0.3)}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#d9c7ad\]{--tw-border-opacity:1;border-color:rgb(217 199 173 / var(--tw-border-opacity, 1))}.border-\[\#e5dac7\]{--tw-border-opacity:1;border-color:rgb(229 218 199 / var(--tw-border-opacity, 1))}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-\[\#d45a28\]\/25{border-color:rgb(212 90 40 / 0.25)}.border-\[\#dfd2bc\]{--tw-border-opacity:1;border-color:rgb(223 210 188 / var(--tw-border-opacity, 1))}.border-\[\#d45a28\]\/50{border-color:rgb(212 90 40 / 0.5)}.bg-\[\#2d241e\]{--tw-bg-opacity:1;background-color:rgb(45 36 30 / var(--tw-bg-opacity, 1))}.bg-\[\#d45a28\]{--tw-bg-opacity:1;background-color:rgb(212 90 40 / var(--tw-bg-opacity, 1))}.bg-\[\#e5dac7\]{--tw-bg-opacity:1;background-color:rgb(229 218 199 / var(--tw-bg-opacity, 1))}.bg-\[\#e5dac7\]\/80{background-color:rgb(229 218 199 / 0.8)}.bg-\[\#e9dcc9\]{--tw-bg-opacity:1;background-color:rgb(233 220 201 / var(--tw-bg-opacity, 1))}.bg-\[\#f0e8da\]{--tw-bg-opacity:1;background-color:rgb(240 232 218 / var(--tw-bg-opacity, 1))}.bg-\[\#f5efe4\]{--tw-bg-opacity:1;background-color:rgb(245 239 228 / var(--tw-bg-opacity, 1))}.bg-\[\#f5efe4\]\/95{background-color:rgb(245 239 228 / 0.95)}.bg-black\/45{background-color:rgb(0 0 0 / 0.45)}.bg-black\/55{background-color:rgb(0 0 0 / 0.55)}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-transparent{background-color:transparent}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-\[\#ece2d2\]{--tw-bg-opacity:1;background-color:rgb(236 226 210 / var(--tw-bg-opacity, 1))}.p-0{padding:0px}.p-1\.5{padding:0.375rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.pb-24{padding-bottom:6rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pb-8{padding-bottom:2rem}.pr-8{padding-right:2rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[10px\]{font-size:10px}.text-\[13px\]{font-size:13px}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#2d241e\]{--tw-text-opacity:1;color:rgb(45 36 30 / var(--tw-text-opacity, 1))}.text-\[\#4a3d33\]{--tw-text-opacity:1;color:rgb(74 61 51 / var(--tw-text-opacity, 1))}.text-\[\#54473e\]{--tw-text-opacity:1;color:rgb(84 71 62 / var(--tw-text-opacity, 1))}.text-\[\#5a4634\]{--tw-text-opacity:1;color:rgb(90 70 52 / var(--tw-text-opacity, 1))}.text-\[\#6c5f55\]{--tw-text-opacity:1;color:rgb(108 95 85 / var(--tw-text-opacity, 1))}.text-\[\#8a7c70\]{--tw-text-opacity:1;color:rgb(138 124 112 / var(--tw-text-opacity, 1))}.text-\[\#8c7e72\]{--tw-text-opacity:1;color:rgb(140 126 114 / var(--tw-text-opacity, 1))}.text-\[\#d45a28\]{--tw-text-opacity:1;color:rgb(212 90 40 / var(--tw-text-opacity, 1))}.text-\[\#f4a261\]{--tw-text-opacity:1;color:rgb(244 162 97 / var(--tw-text-opacity, 1))}.text-\[\#f5efe4\]{--tw-text-opacity:1;color:rgb(245 239 228 / var(--tw-text-opacity, 1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-\[\#57493d\]{--tw-text-opacity:1;color:rgb(87 73 61 / var(--tw-text-opacity, 1))}.text-\[\#7a6d62\]{--tw-text-opacity:1;color:rgb(122 109 98 / var(--tw-text-opacity, 1))}.text-\[\#f5efe4\]\/90{color:rgb(245 239 228 / 0.9)}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.placeholder-\[\#8c7e72\]::placeholder{--tw-placeholder-opacity:1;color:rgb(140 126 114 / var(--tw-placeholder-opacity, 1))}.accent-\[\#d45a28\]{accent-color:#d45a28}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[\#d45a28\]\/35{--tw-shadow-color:rgb(212 90 40 / 0.35);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-\[2px\]{--tw-backdrop-blur:blur(2px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-\[\#b8491d\]:hover{--tw-bg-opacity:1;background-color:rgb(184 73 29 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#dcccb3\]:hover{--tw-bg-opacity:1;background-color:rgb(220 204 179 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#e5dac7\]:hover{--tw-bg-opacity:1;background-color:rgb(229 218 199 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#e8decb\]:hover{--tw-bg-opacity:1;background-color:rgb(232 222 203 / var(--tw-bg-opacity, 1))}.hover\:bg-red-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-\[\#d45a28\]\/10:hover{background-color:rgb(212 90 40 / 0.1)}.hover\:bg-black\/75:hover{background-color:rgb(0 0 0 / 0.75)}.hover\:text-\[\#d45a28\]:hover{--tw-text-opacity:1;color:rgb(212 90 40 / var(--tw-text-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:bg-\[\#a63f16\]:active{--tw-bg-opacity:1;background-color:rgb(166 63 22 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:h-24{height:6rem}.sm\:max-w-md{max-width:28rem}.sm\:max-w-sm{max-width:24rem}.sm\:items-center{align-items:center}.sm\:rounded-2xl{border-radius:1rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}</style></head>
+<body class="min-h-screen flex flex-col pb-24">
+
+  <div class="w-full max-w-2xl mx-auto flex-1 flex flex-col bg-[#f5efe4] shadow-sm min-h-screen">
+    <header class="px-4 pt-6 pb-4 text-center bg-[#f5efe4]">
+      <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#d45a28] uppercase">
+        Restaurante Las Lomas de Berleo
+      </h1>
+      <p class="text-xs sm:text-sm font-medium text-[#6c5f55] mt-1">
+        Oiba, Santander · Cocina tradicional campesina
+      </p>
+    </header>
+
+    <div class="grid grid-cols-2 bg-[#d45a28] text-white divide-x divide-white/30 shadow-sm">
+      <button id="btnContact" class="py-3 px-2 text-sm font-bold tracking-wide hover:bg-[#b8491d] active:bg-[#a63f16] transition flex items-center justify-center gap-2">
+        Contáctanos
+      </button>
+      <button id="btnRecommended" class="py-3 px-2 text-sm font-bold tracking-wide hover:bg-[#b8491d] active:bg-[#a63f16] transition flex items-center justify-center gap-2" aria-pressed="false">
+        <span id="btnRecommendedLabel">Recomendados</span>
+      </button>
+    </div>
+
+    <nav id="categoryNav" class="sticky top-0 z-30 bg-[#f5efe4]/95 backdrop-blur-sm border-b border-[#e5dac7]">
+      <div class="flex items-center overflow-x-auto no-scrollbar px-2" id="tabsContainer">
+        <button data-target="entradas" class="tab-btn whitespace-nowrap px-3.5 py-3 text-xs tracking-wider uppercase text-[#7a6d62] font-semibold active">
+          ENTRADAS
+        </button>
+      
+        <button data-target="desayunos" class="tab-btn whitespace-nowrap px-3.5 py-3 text-xs tracking-wider uppercase text-[#7a6d62] font-semibold">
+          DESAYUNOS
+        </button>
+      
+        <button data-target="corrientes" class="tab-btn whitespace-nowrap px-3.5 py-3 text-xs tracking-wider uppercase text-[#7a6d62] font-semibold">
+          CORRIENTES
+        </button>
+      
+        <button data-target="fuertes" class="tab-btn whitespace-nowrap px-3.5 py-3 text-xs tracking-wider uppercase text-[#7a6d62] font-semibold">
+          FUERTES
+        </button>
+      
+        <button data-target="especiales" class="tab-btn whitespace-nowrap px-3.5 py-3 text-xs tracking-wider uppercase text-[#7a6d62] font-semibold">
+          ESPECIALES
+        </button>
+      
+        <button data-target="picadas" class="tab-btn whitespace-nowrap px-3.5 py-3 text-xs tracking-wider uppercase text-[#7a6d62] font-semibold">
+          PICADAS
+        </button>
+      
+        <button data-target="pequenos" class="tab-btn whitespace-nowrap px-3.5 py-3 text-xs tracking-wider uppercase text-[#7a6d62] font-semibold">
+          PEQUEÑOS
+        </button>
+      
+        <button data-target="bebidas" class="tab-btn whitespace-nowrap px-3.5 py-3 text-xs tracking-wider uppercase text-[#7a6d62] font-semibold ">
+          BEBIDAS
+        </button>
+      
+        <button id="addCategoryBtn" type="button" class="whitespace-nowrap px-3 py-1.5 ml-2 my-1.5 rounded-full bg-[#d45a28] text-white text-xs font-bold">
+          + Categoría
+        </button>
+      </div>
+    </nav>
+
+    <div id="filterBanner" class="px-4 pt-3 hidden">
+      <div class="flex items-center justify-between bg-[#e9dcc9] border border-[#d9c7ad] rounded-xl px-3.5 py-2 text-xs font-semibold text-[#5a4634]">
+        <span id="filterBannerText">Mostrando solo platos recomendados</span>
+        <button id="clearFilterBtn" class="text-[#d45a28] font-bold underline ml-3">Ver todo</button>
+      </div>
+    </div>
+
+    <main id="menuContainer" class="px-3.5 sm:px-4 pt-4 pb-8 space-y-8 flex-1">
+          <section id="sec-entradas" data-section="entradas" class="scroll-mt-16">
+            <div class="banner-entradas relative rounded-2xl h-20 sm:h-24 flex flex-col items-center justify-center text-center px-4 mb-4 shadow-sm border border-[#d45a28]/25">
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide uppercase text-white">ENTRADAS</h2>
+              <p class="text-[11px] text-[#f5efe4]/90 font-medium mt-0.5 line-clamp-1">Entradas y Adicionales</p>
+              <button type="button" data-edit-cat="entradas" class="absolute top-2 right-2 bg-black/55 hover:bg-black/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Editar</button>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3">
+              
+        <button type="button" data-cat-id="entradas" data-item-index="0" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Chorizo asado o con melado</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Chorizo tradicional santandereano asado o bañado en melado.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">3.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="entradas" data-item-index="1" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Arepa Santandereana</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Clásica arepa de maíz pelado asada a la plancha.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">2.500</p>
+        </button>
+      
+        <button type="button" data-cat-id="entradas" data-item-index="2" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Patacones con hogao</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Patacones crocantes servidos con hogao casero.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">14.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="entradas" data-item-index="3" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Antojito de mi tierra</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">2 arepas santandereanas, 3 chorizos y yuca o ají.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">14.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="entradas" data-item-index="4" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Yuca frita</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Porción de yuca dorada y crocante.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">4.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="entradas" data-item-index="5" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Yuca al vapor</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Porción de yuca suave al vapor.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">3.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="entradas" data-item-index="6" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Papas criollas</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Papas criollas doradas con sal.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">5.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="entradas" data-item-index="7" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Papa francesa</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Porción de papas a la francesa crocantes.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">5.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="entradas" data-item-index="8" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Porción de plátano asado</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Plátano maduro asado al punto.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">2.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="entradas" data-item-index="9" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Porción de ensalada</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Ensalada fresca del día.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">3.000</p>
+        </button>
+      
+            </div>
+            <button type="button" data-add-dish="entradas" class="mt-3 w-full py-2.5 rounded-xl border-2 border-dashed border-[#d45a28]/50 text-[#d45a28] font-bold text-xs hover:bg-[#d45a28]/10">+ Agregar plato a ENTRADAS</button>
+          </section>
+        
+          <section id="sec-desayunos" data-section="desayunos" class="scroll-mt-16">
+            <div class="banner-desayunos relative rounded-2xl h-20 sm:h-24 flex flex-col items-center justify-center text-center px-4 mb-4 shadow-sm border border-[#d45a28]/25">
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide uppercase text-white">DESAYUNOS</h2>
+              <p class="text-[11px] text-[#f5efe4]/90 font-medium mt-0.5 line-clamp-1">Pa' comer temprano</p>
+              <button type="button" data-edit-cat="desayunos" class="absolute top-2 right-2 bg-black/55 hover:bg-black/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Editar</button>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3">
+              
+        <button type="button" data-cat-id="desayunos" data-item-index="0" data-cat-label="DESAYUNOS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">El caldito del arriero</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Caldo de carne o huevo, arepa y bebida caliente.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">13.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="desayunos" data-item-index="1" data-cat-label="DESAYUNOS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Huevitos con arepa pela'</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Caldo de carne, arepa, huevos al gusto con arroz y bebida caliente.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">19.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="desayunos" data-item-index="2" data-cat-label="DESAYUNOS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Boca'o montañero</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Huevos al gusto con arroz, arepa, bebida caliente y pan.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">14.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="desayunos" data-item-index="3" data-cat-label="DESAYUNOS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          <span class="absolute -top-2.5 right-2 bg-[#d45a28] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Recomendado</span>
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Puntal campesino</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Caldo de carne o huevo, arepa, bandeja y bebida.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">27.000</p>
+        </button>
+      
+            </div>
+            <button type="button" data-add-dish="desayunos" class="mt-3 w-full py-2.5 rounded-xl border-2 border-dashed border-[#d45a28]/50 text-[#d45a28] font-bold text-xs hover:bg-[#d45a28]/10">+ Agregar plato a DESAYUNOS</button>
+          </section>
+        
+          <section id="sec-corrientes" data-section="corrientes" class="scroll-mt-16">
+            <div class="banner-corrientes relative rounded-2xl h-20 sm:h-24 flex flex-col items-center justify-center text-center px-4 mb-4 shadow-sm border border-[#d45a28]/25">
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide uppercase text-white">CORRIENTES</h2>
+              <p class="text-[11px] text-[#f5efe4]/90 font-medium mt-0.5 line-clamp-1">Almuerzos campesinos con sopa, arroz, ensalada, yuca, plátano y bebida</p>
+              <button type="button" data-edit-cat="corrientes" class="absolute top-2 right-2 bg-black/55 hover:bg-black/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Editar</button>
+            </div>
+            <div class="bg-[#ece2d2] border border-[#dfd2bc] rounded-xl px-3.5 py-2.5 mb-3.5 text-[11px] sm:text-xs text-[#57493d] leading-relaxed">Proteínas: Gallina, pollo, sobrebarriga, carne oreada, carne fresca, lomo de cerdo o pechuga. Especialidades: cola sudada, lengua en salsa, pezuña sudada, carne sudada, albóndigas y pechuga en salsa de maracuyá.</div>
+            <div class="grid grid-cols-2 gap-3">
+              
+        <button type="button" data-cat-id="corrientes" data-item-index="0" data-cat-label="CORRIENTES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Mixto</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Doble porción de proteína con acompañamiento completo.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">25.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="corrientes" data-item-index="1" data-cat-label="CORRIENTES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          <span class="absolute -top-2.5 right-2 bg-[#d45a28] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Recomendado</span>
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Completo</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Porción completa de proteína con acompañamiento completo.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">22.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="corrientes" data-item-index="2" data-cat-label="CORRIENTES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Medio</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Media porción de proteína con acompañamiento completo.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">16.000</p>
+        </button>
+      
+            </div>
+            <button type="button" data-add-dish="corrientes" class="mt-3 w-full py-2.5 rounded-xl border-2 border-dashed border-[#d45a28]/50 text-[#d45a28] font-bold text-xs hover:bg-[#d45a28]/10">+ Agregar plato a CORRIENTES</button>
+          </section>
+        
+          <section id="sec-fuertes" data-section="fuertes" class="scroll-mt-16">
+            <div class="banner-fuertes relative rounded-2xl h-20 sm:h-24 flex flex-col items-center justify-center text-center px-4 mb-4 shadow-sm border border-[#d45a28]/25">
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide uppercase text-white">FUERTES</h2>
+              <p class="text-[11px] text-[#f5efe4]/90 font-medium mt-0.5 line-clamp-1">De la granja al plato · Incluye ensalada, arroz y papas a la francesa</p>
+              <button type="button" data-edit-cat="fuertes" class="absolute top-2 right-2 bg-black/55 hover:bg-black/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Editar</button>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3">
+              
+        <button type="button" data-cat-id="fuertes" data-item-index="0" data-cat-label="FUERTES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Pechuga gratinada</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Pechuga a la plancha cubierta con queso gratinado.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">30.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="fuertes" data-item-index="1" data-cat-label="FUERTES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Pechuga criolla o hawaiana</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Pechuga bañada en salsa criolla de la casa o salsa hawaiana.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">35.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="fuertes" data-item-index="2" data-cat-label="FUERTES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Pechuga mixta gratinada</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Pechuga combinada con queso fundido.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">40.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="fuertes" data-item-index="3" data-cat-label="FUERTES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Pechuga jalapeña</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Pechuga con un toque picante de salsa jalapeña.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">40.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="fuertes" data-item-index="4" data-cat-label="FUERTES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          <span class="absolute -top-2.5 right-2 bg-[#d45a28] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Recomendado</span>
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Pechuga con camarones</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Pechuga jugosa coronada con camarones en salsa.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">40.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="fuertes" data-item-index="5" data-cat-label="FUERTES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Lomo gratinado</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Lomo de cerdo a la plancha con queso gratinado.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">30.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="fuertes" data-item-index="6" data-cat-label="FUERTES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Lomo Oriental</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Lomo salteado con toque oriental de la casa.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">40.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="fuertes" data-item-index="7" data-cat-label="FUERTES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Lomo hawaiano</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Lomo en salsa dulce de piña y queso.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">35.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="fuertes" data-item-index="8" data-cat-label="FUERTES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          <span class="absolute -top-2.5 right-2 bg-[#d45a28] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Recomendado</span>
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Costillas en salsa BBQ</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Costillas tiernas bañadas en salsa BBQ de la casa.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">35.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="fuertes" data-item-index="9" data-cat-label="FUERTES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Churrasco</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Corte de res asado al término deseado.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">30.000</p>
+        </button>
+      
+            </div>
+            <button type="button" data-add-dish="fuertes" class="mt-3 w-full py-2.5 rounded-xl border-2 border-dashed border-[#d45a28]/50 text-[#d45a28] font-bold text-xs hover:bg-[#d45a28]/10">+ Agregar plato a FUERTES</button>
+          </section>
+        
+          <section id="sec-especiales" data-section="especiales" class="scroll-mt-16">
+            <div class="banner-especiales relative rounded-2xl h-20 sm:h-24 flex flex-col items-center justify-center text-center px-4 mb-4 shadow-sm border border-[#d45a28]/25">
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide uppercase text-white">ESPECIALES</h2>
+              <p class="text-[11px] text-[#f5efe4]/90 font-medium mt-0.5 line-clamp-1">Restaurante Las Lomas de Berleo &amp; Sabores de Río y Mar</p>
+              <button type="button" data-edit-cat="especiales" class="absolute top-2 right-2 bg-black/55 hover:bg-black/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Editar</button>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3">
+              
+        <button type="button" data-cat-id="especiales" data-item-index="0" data-cat-label="ESPECIALES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          <span class="absolute -top-2.5 right-2 bg-[#d45a28] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Recomendado</span>
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Parrillada Las Lomas</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Oreada, costillitas BBQ, chorizo, arepa, papa criolla, yuca, guacamole o ají.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">45.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="especiales" data-item-index="1" data-cat-label="ESPECIALES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Plato fuerte Las Lomas</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Oreada, lomo de cerdo, arepa, chorizo, papa francesa y arroz.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">40.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="especiales" data-item-index="2" data-cat-label="ESPECIALES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          <span class="absolute -top-2.5 right-2 bg-[#d45a28] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Recomendado</span>
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Mojarra asada</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Con ensalada, arroz y patacón.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">35.000 - 40.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="especiales" data-item-index="3" data-cat-label="ESPECIALES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Trucha a la plancha o al ajillo</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Con ensalada, arroz y patacón.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">35.000 - 40.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="especiales" data-item-index="4" data-cat-label="ESPECIALES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Cazuela de Mariscos</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Cazuela tradicional con arroz y patacón.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">38.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="especiales" data-item-index="5" data-cat-label="ESPECIALES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          <span class="absolute -top-2.5 right-2 bg-[#d45a28] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Recomendado</span>
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Cazuela de Camarones</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Cazuela cremosa de camarones con arroz y patacón.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">60.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="especiales" data-item-index="6" data-cat-label="ESPECIALES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Róbalo en salsa</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Filete de róbalo con ensalada, arroz y patacón.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">25.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="especiales" data-item-index="7" data-cat-label="ESPECIALES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Róbalo gratinado</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Filete de róbalo cubierto con queso gratinado.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">25.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="especiales" data-item-index="8" data-cat-label="ESPECIALES" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Róbalo en salsa con camarones</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Filete de róbalo bañado en salsa con camarones.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">38.000</p>
+        </button>
+      
+            </div>
+            <button type="button" data-add-dish="especiales" class="mt-3 w-full py-2.5 rounded-xl border-2 border-dashed border-[#d45a28]/50 text-[#d45a28] font-bold text-xs hover:bg-[#d45a28]/10">+ Agregar plato a ESPECIALES</button>
+          </section>
+        
+          <section id="sec-picadas" data-section="picadas" class="scroll-mt-16">
+            <div class="banner-picadas relative rounded-2xl h-20 sm:h-24 flex flex-col items-center justify-center text-center px-4 mb-4 shadow-sm border border-[#d45a28]/25">
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide uppercase text-white">PICADAS</h2>
+              <p class="text-[11px] text-[#f5efe4]/90 font-medium mt-0.5 line-clamp-1">Mordidita Típica para compartir</p>
+              <button type="button" data-edit-cat="picadas" class="absolute top-2 right-2 bg-black/55 hover:bg-black/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Editar</button>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3">
+              
+        <button type="button" data-cat-id="picadas" data-item-index="0" data-cat-label="PICADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">La Golosa</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Pa' uno solo. Dos carnes, dos chorizos, yuca y plátano.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">30.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="picadas" data-item-index="1" data-cat-label="PICADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">La Cumplida</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Pa' dos. Dos carnes, cuatro chorizos, arepa, yuca y plátano.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">45.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="picadas" data-item-index="2" data-cat-label="PICADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          <span class="absolute -top-2.5 right-2 bg-[#d45a28] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Recomendado</span>
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">La Merquetengue</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Gallinada. Una gallina asada, yuca, arepa, plátano y dos sopas.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">50.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="picadas" data-item-index="3" data-cat-label="PICADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          <span class="absolute -top-2.5 right-2 bg-[#d45a28] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Recomendado</span>
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">La Reventona</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Pa' cuatro. Cuatro carnes, cuatro chorizos, arepa, yuca y plátano.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">70.000</p>
+        </button>
+      
+            </div>
+            <button type="button" data-add-dish="picadas" class="mt-3 w-full py-2.5 rounded-xl border-2 border-dashed border-[#d45a28]/50 text-[#d45a28] font-bold text-xs hover:bg-[#d45a28]/10">+ Agregar plato a PICADAS</button>
+          </section>
+        
+          <section id="sec-pequenos" data-section="pequenos" class="scroll-mt-16">
+            <div class="banner-pequenos relative rounded-2xl h-20 sm:h-24 flex flex-col items-center justify-center text-center px-4 mb-4 shadow-sm border border-[#d45a28]/25">
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide uppercase text-white">PEQUEÑOS</h2>
+              <p class="text-[11px] text-[#f5efe4]/90 font-medium mt-0.5 line-clamp-1">Pequeños de la Tierrita</p>
+              <button type="button" data-edit-cat="pequenos" class="absolute top-2 right-2 bg-black/55 hover:bg-black/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Editar</button>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3">
+              
+        <button type="button" data-cat-id="pequenos" data-item-index="0" data-cat-label="PEQUEÑOS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Bandeja para el chinito</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Carne de res o pechuga, papas a la francesa y arroz.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">20.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="pequenos" data-item-index="1" data-cat-label="PEQUEÑOS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Trencito criollo</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">3 chorizos asados o con melado, papas a la francesa y arroz.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">16.000</p>
+        </button>
+      
+            </div>
+            <button type="button" data-add-dish="pequenos" class="mt-3 w-full py-2.5 rounded-xl border-2 border-dashed border-[#d45a28]/50 text-[#d45a28] font-bold text-xs hover:bg-[#d45a28]/10">+ Agregar plato a PEQUEÑOS</button>
+          </section>
+        
+          <section id="sec-bebidas" data-section="bebidas" class="scroll-mt-16">
+            <div class="banner-bebidas relative rounded-2xl h-20 sm:h-24 flex flex-col items-center justify-center text-center px-4 mb-4 shadow-sm border border-[#d45a28]/25">
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide uppercase text-white">BEBIDAS</h2>
+              <p class="text-[11px] text-[#f5efe4]/90 font-medium mt-0.5 line-clamp-1">Consulta sabores disponibles con tu mesero</p>
+              <button type="button" data-edit-cat="bebidas" class="absolute top-2 right-2 bg-black/55 hover:bg-black/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Editar</button>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3">
+              
+        <button type="button" data-cat-id="bebidas" data-item-index="0" data-cat-label="BEBIDAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Jugos naturales</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">En agua o en leche.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">Consultar</p>
+        </button>
+      
+        <button type="button" data-cat-id="bebidas" data-item-index="1" data-cat-label="BEBIDAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Limonada natural</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Refrescante limonada recién preparada.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">Consultar</p>
+        </button>
+      
+        <button type="button" data-cat-id="bebidas" data-item-index="2" data-cat-label="BEBIDAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Gaseosas y agua</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Variedad de gaseosas y agua embotellada.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">Consultar</p>
+        </button>
+      
+        <button type="button" data-cat-id="bebidas" data-item-index="3" data-cat-label="BEBIDAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Cerveza nacional</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Servida bien fría.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">Consultar</p>
+        </button>
+      
+            </div>
+            <button type="button" data-add-dish="bebidas" class="mt-3 w-full py-2.5 rounded-xl border-2 border-dashed border-[#d45a28]/50 text-[#d45a28] font-bold text-xs hover:bg-[#d45a28]/10">+ Agregar plato a BEBIDAS</button>
+          </section>
+        </main>
+
+    <footer class="text-center text-xs text-[#8a7c70] px-4 pb-6 pt-2 space-y-2">
+      <p class="font-semibold text-[#6c5f55]">Restaurante Las Lomas de Berleo · Oiba, Santander</p>
+      <p class="mt-0.5">WhatsApp: 322 730 8859 · Instagram: @laslomas_oiba19</p>
+      <button id="toggleEditFooterBtn" type="button" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8a7c70] hover:text-[#d45a28] underline pt-1">
+        Editar carta
+      </button>
+    </footer>
+  </div>
+
+  <!-- Barra compacta de Modo Edición -->
+  <div id="editToolbar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-[#2d241e] text-[#f5efe4] px-3.5 py-2.5 rounded-2xl shadow-2xl border border-white/15 flex items-center gap-2 text-xs font-semibold max-w-[95vw] hidden">
+    <span class="text-[#f4a261] font-bold whitespace-nowrap">Edición</span>
+    <button id="downloadHtmlBtn" type="button" class="bg-[#d45a28] hover:bg-[#b8491d] text-white px-3 py-1.5 rounded-xl whitespace-nowrap">
+      Descargar HTML
+    </button>
+    <button id="resetMenuBtn" type="button" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1.5 rounded-xl whitespace-nowrap">
+      Restaurar
+    </button>
+    <button id="exitEditBtn" type="button" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1.5 rounded-xl" aria-label="Salir de edición">
+      ✕
+    </button>
+  </div>
+
+  <!-- Buscador flotante -->
+  <button id="fabSearch" aria-label="Buscar en el menú" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#d45a28] hover:bg-[#b8491d] active:scale-95 text-white shadow-lg shadow-[#d45a28]/35 flex items-center justify-center transition hidden">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+    </svg>
+  </button>
+
+  <!-- Modal Buscar -->
+  <div id="searchModal" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-start justify-center p-3 pt-6 hidden">
+    <div class="w-full max-w-lg bg-[#f5efe4] rounded-2xl shadow-2xl border border-[#e5dac7] overflow-hidden">
+      <div class="flex items-center gap-2 p-3 border-b border-[#e5dac7]">
+        <input id="searchInput" type="text" placeholder="Buscar plato, ingrediente o categoría..." class="w-full bg-transparent text-[#2d241e] placeholder-[#8c7e72] text-sm font-medium focus:outline-none py-1.5 px-2">
+        <button id="closeSearch" class="p-1.5 rounded-full hover:bg-[#e5dac7] text-[#6c5f55]">✕</button>
+      </div>
+      <div id="searchResults" class="max-h-[60vh] overflow-y-auto p-3 grid grid-cols-2 gap-2.5">
+        <button type="button" data-cat-id="entradas" data-item-index="0" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Chorizo asado o con melado</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Chorizo tradicional santandereano asado o bañado en melado.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">3.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="entradas" data-item-index="1" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Arepa Santandereana</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Clásica arepa de maíz pelado asada a la plancha.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">2.500</p>
+        </button>
+      
+        <button type="button" data-cat-id="entradas" data-item-index="2" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Patacones con hogao</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Patacones crocantes servidos con hogao casero.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">14.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="entradas" data-item-index="3" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Antojito de mi tierra</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">2 arepas santandereanas, 3 chorizos y yuca o ají.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">14.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="entradas" data-item-index="4" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Yuca frita</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Porción de yuca dorada y crocante.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">4.000</p>
+        </button>
+      
+        <button type="button" data-cat-id="entradas" data-item-index="5" data-cat-label="ENTRADAS" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">Yuca al vapor</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">Porción de yuca suave al vapor.</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">3.000</p>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detalle Plato -->
+  <div id="dishModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-md bg-[#f5efe4] rounded-t-3xl sm:rounded-2xl shadow-2xl border border-[#e5dac7] p-5 sm:p-6 relative">
+      <button id="closeDishModal" aria-label="Cerrar" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#e5dac7]/80 hover:bg-[#dcccb3] flex items-center justify-center text-[#4a3d33]">✕</button>
+      <div id="modalBadge" class="hidden inline-block bg-[#d45a28] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-2">Recomendado</div>
+      <p id="modalCategory" class="text-[11px] font-bold uppercase tracking-widest text-[#8c7e72]"></p>
+      <h3 id="modalTitle" class="font-display text-xl font-extrabold text-[#d45a28] uppercase mt-1 pr-8"></h3>
+      <p id="modalDescription" class="text-sm text-[#54473e] leading-relaxed mt-3"></p>
+      <div class="mt-5 pt-4 border-t border-[#e5dac7] flex items-center justify-between">
+        <div>
+          <span class="block text-[11px] uppercase tracking-wider text-[#8c7e72] font-semibold">Precio</span>
+          <span id="modalPrice" class="text-xl font-extrabold text-[#2d241e]"></span>
+        </div>
+        <a id="modalWhatsApp" href="https://wa.me/573227308859" target="_blank" rel="noopener" class="bg-[#d45a28] hover:bg-[#b8491d] text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition">
+          Pedir por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Editar/Agregar Plato -->
+  <div id="editDishModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
+    <div class="w-full sm:max-w-md bg-[#f5efe4] rounded-t-3xl sm:rounded-2xl shadow-2xl border border-[#e5dac7] p-5 sm:p-6 relative space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="editDishModalTitle" class="font-display text-lg font-extrabold text-[#d45a28] uppercase">Editar plato</h3>
+        <button id="closeEditDishModal" class="w-8 h-8 rounded-full bg-[#e5dac7] text-[#4a3d33]">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#6c5f55] mb-1">Categoría</label>
+        <select id="editDishCategory" class="w-full bg-[#f0e8da] border border-[#d9c7ad] rounded-xl px-3 py-2 text-sm"><option value="entradas">ENTRADAS</option><option value="desayunos">DESAYUNOS</option><option value="corrientes">CORRIENTES</option><option value="fuertes">FUERTES</option><option value="especiales">ESPECIALES</option><option value="picadas">PICADAS</option><option value="pequenos">PEQUEÑOS</option><option value="bebidas">BEBIDAS</option></select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#6c5f55] mb-1">Nombre</label>
+        <input id="editDishName" type="text" class="w-full bg-[#f0e8da] border border-[#d9c7ad] rounded-xl px-3 py-2 text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#6c5f55] mb-1">Precio (ej. 35.000 o 30.000 - 35.000)</label>
+        <input id="editDishPrice" type="text" class="w-full bg-[#f0e8da] border border-[#d9c7ad] rounded-xl px-3 py-2 text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#6c5f55] mb-1">Descripción</label>
+        <textarea id="editDishDesc" rows="3" class="w-full bg-[#f0e8da] border border-[#d9c7ad] rounded-xl px-3 py-2 text-sm"></textarea>
+      </div>
+      <label class="flex items-center gap-2 text-sm font-semibold text-[#2d241e] pt-1">
+        <input id="editDishRecommended" type="checkbox" class="w-4 h-4 accent-[#d45a28]">
+        Marcar como Recomendado
+      </label>
+      <div class="flex items-center justify-between pt-3 border-t border-[#e5dac7] gap-2">
+        <button id="deleteDishBtn" type="button" class="text-red-700 font-bold text-xs px-3 py-2 rounded-xl hover:bg-red-100">
+          Eliminar
+        </button>
+        <button id="saveDishBtn" type="button" class="bg-[#d45a28] hover:bg-[#b8491d] text-white font-bold text-sm px-5 py-2.5 rounded-xl">
+          Guardar cambios
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Editar/Agregar Categoría -->
+  <div id="editCatModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-md bg-[#f5efe4] rounded-t-3xl sm:rounded-2xl shadow-2xl border border-[#e5dac7] p-5 sm:p-6 relative space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="editCatModalTitle" class="font-display text-lg font-extrabold text-[#d45a28] uppercase">Categoría</h3>
+        <button id="closeEditCatModal" class="w-8 h-8 rounded-full bg-[#e5dac7] text-[#4a3d33]">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#6c5f55] mb-1">Pestaña (corta)</label>
+        <input id="editCatLabel" type="text" class="w-full bg-[#f0e8da] border border-[#d9c7ad] rounded-xl px-3 py-2 text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#6c5f55] mb-1">Título del banner</label>
+        <input id="editCatTitle" type="text" class="w-full bg-[#f0e8da] border border-[#d9c7ad] rounded-xl px-3 py-2 text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#6c5f55] mb-1">Subtítulo</label>
+        <input id="editCatSubtitle" type="text" class="w-full bg-[#f0e8da] border border-[#d9c7ad] rounded-xl px-3 py-2 text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#6c5f55] mb-1">Nota informativa (opcional)</label>
+        <textarea id="editCatNote" rows="2" class="w-full bg-[#f0e8da] border border-[#d9c7ad] rounded-xl px-3 py-2 text-sm"></textarea>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-[#e5dac7] gap-2">
+        <button id="deleteCatBtn" type="button" class="text-red-700 font-bold text-xs px-3 py-2 rounded-xl hover:bg-red-100">
+          Eliminar categoría
+        </button>
+        <button id="saveCatBtn" type="button" class="bg-[#d45a28] hover:bg-[#b8491d] text-white font-bold text-sm px-5 py-2.5 rounded-xl">
+          Guardar categoría
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Contacto -->
+  <div id="contactModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-sm bg-[#f5efe4] rounded-t-3xl sm:rounded-2xl shadow-2xl border border-[#e5dac7] p-6 relative">
+      <button id="closeContactModal" aria-label="Cerrar" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#e5dac7]/80 hover:bg-[#dcccb3] flex items-center justify-center text-[#4a3d33]">✕</button>
+      <h3 class="font-display text-xl font-extrabold text-[#d45a28] uppercase">Contáctanos</h3>
+      <p class="text-xs text-[#6c5f55] mt-1">Oiba, Santander · Cocina tradicional campesina</p>
+      <div class="mt-5 space-y-3">
+        <a href="https://wa.me/573227308859?text=Hola%20Restaurante%20Las%20Lomas%20de%20Berleo%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener" class="block bg-[#f0e8da] hover:bg-[#e8decb] border border-[#e5dac7] rounded-xl p-3.5 transition">
+          <p class="text-sm font-bold text-[#2d241e]">WhatsApp</p>
+          <p class="text-xs text-[#6c5f55]">322 730 8859</p>
+        </a>
+        <a href="https://instagram.com/laslomas_oiba19" target="_blank" rel="noopener" class="block bg-[#f0e8da] hover:bg-[#e8decb] border border-[#e5dac7] rounded-xl p-3.5 transition">
+          <p class="text-sm font-bold text-[#2d241e]">Instagram</p>
+          <p class="text-xs text-[#6c5f55]">@laslomas_oiba19</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'las_lomas_berleo_menu_v2';
+
+    const DEFAULT_MENU_DATA = [{"id":"entradas","label":"ENTRADAS","bannerTitle":"ENTRADAS","bannerSubtitle":"Entradas y Adicionales","bannerClass":"banner-entradas","items":[{"name":"Chorizo asado o con melado","desc":"Chorizo tradicional santandereano asado o bañado en melado.","price":"3.000"},{"name":"Arepa Santandereana","price":"2.500","desc":"Clásica arepa de maíz pelado asada a la plancha.","recommended":false},{"name":"Patacones con hogao","price":"14.000","desc":"Patacones crocantes servidos con hogao casero.","recommended":false},{"name":"Antojito de mi tierra","price":"14.000","desc":"2 arepas santandereanas, 3 chorizos y yuca o ají.","recommended":false},{"name":"Yuca frita","desc":"Porción de yuca dorada y crocante.","price":"4.000"},{"name":"Yuca al vapor","desc":"Porción de yuca suave al vapor.","price":"3.000"},{"name":"Papas criollas","desc":"Papas criollas doradas con sal.","price":"5.000"},{"name":"Papa francesa","desc":"Porción de papas a la francesa crocantes.","price":"5.000"},{"name":"Porción de plátano asado","desc":"Plátano maduro asado al punto.","price":"2.000"},{"name":"Porción de ensalada","desc":"Ensalada fresca del día.","price":"3.000"}]},{"id":"desayunos","label":"DESAYUNOS","bannerTitle":"DESAYUNOS","bannerSubtitle":"Pa' comer temprano","bannerClass":"banner-desayunos","items":[{"name":"El caldito del arriero","price":"13.000","desc":"Caldo de carne o huevo, arepa y bebida caliente.","recommended":false},{"name":"Huevitos con arepa pela'","price":"19.000","desc":"Caldo de carne, arepa, huevos al gusto con arroz y bebida caliente.","recommended":false},{"name":"Boca'o montañero","price":"14.000","desc":"Huevos al gusto con arroz, arepa, bebida caliente y pan.","recommended":false},{"name":"Puntal campesino","price":"27.000","desc":"Caldo de carne o huevo, arepa, bandeja y bebida.","recommended":true}]},{"id":"corrientes","label":"CORRIENTES","bannerTitle":"CORRIENTES","bannerSubtitle":"Almuerzos campesinos con sopa, arroz, ensalada, yuca, plátano y bebida","bannerClass":"banner-corrientes","note":"Proteínas: Gallina, pollo, sobrebarriga, carne oreada, carne fresca, lomo de cerdo o pechuga. Especialidades: cola sudada, lengua en salsa, pezuña sudada, carne sudada, albóndigas y pechuga en salsa de maracuyá.","items":[{"name":"Mixto","desc":"Doble porción de proteína con acompañamiento completo.","price":"25.000"},{"name":"Completo","desc":"Porción completa de proteína con acompañamiento completo.","price":"22.000","recommended":true},{"name":"Medio","desc":"Media porción de proteína con acompañamiento completo.","price":"16.000"}]},{"id":"fuertes","label":"FUERTES","bannerTitle":"FUERTES","bannerSubtitle":"De la granja al plato · Incluye ensalada, arroz y papas a la francesa","bannerClass":"banner-fuertes","items":[{"name":"Pechuga gratinada","desc":"Pechuga a la plancha cubierta con queso gratinado.","price":"30.000"},{"name":"Pechuga criolla o hawaiana","desc":"Pechuga bañada en salsa criolla de la casa o salsa hawaiana.","price":"35.000"},{"name":"Pechuga mixta gratinada","desc":"Pechuga combinada con queso fundido.","price":"40.000"},{"name":"Pechuga jalapeña","desc":"Pechuga con un toque picante de salsa jalapeña.","price":"40.000"},{"name":"Pechuga con camarones","desc":"Pechuga jugosa coronada con camarones en salsa.","price":"40.000","recommended":true},{"name":"Lomo gratinado","desc":"Lomo de cerdo a la plancha con queso gratinado.","price":"30.000"},{"name":"Lomo Oriental","desc":"Lomo salteado con toque oriental de la casa.","price":"40.000"},{"name":"Lomo hawaiano","desc":"Lomo en salsa dulce de piña y queso.","price":"35.000"},{"name":"Costillas en salsa BBQ","desc":"Costillas tiernas bañadas en salsa BBQ de la casa.","price":"35.000","recommended":true},{"name":"Churrasco","desc":"Corte de res asado al término deseado.","price":"30.000"}]},{"id":"especiales","label":"ESPECIALES","bannerTitle":"ESPECIALES","bannerSubtitle":"Restaurante Las Lomas de Berleo & Sabores de Río y Mar","bannerClass":"banner-especiales","items":[{"name":"Parrillada Las Lomas","price":"45.000","desc":"Oreada, costillitas BBQ, chorizo, arepa, papa criolla, yuca, guacamole o ají.","recommended":true},{"name":"Plato fuerte Las Lomas","price":"40.000","desc":"Oreada, lomo de cerdo, arepa, chorizo, papa francesa y arroz.","recommended":false},{"name":"Mojarra asada","price":"35.000 - 40.000","desc":"Con ensalada, arroz y patacón.","recommended":true},{"name":"Trucha a la plancha o al ajillo","desc":"Con ensalada, arroz y patacón.","price":"35.000 - 40.000"},{"name":"Cazuela de Mariscos","price":"38.000","desc":"Cazuela tradicional con arroz y patacón.","recommended":false},{"name":"Cazuela de Camarones","desc":"Cazuela cremosa de camarones con arroz y patacón.","price":"60.000","recommended":true},{"name":"Róbalo en salsa","price":"25.000","desc":"Filete de róbalo con ensalada, arroz y patacón.","recommended":false},{"name":"Róbalo gratinado","desc":"Filete de róbalo cubierto con queso gratinado.","price":"25.000"},{"name":"Róbalo en salsa con camarones","price":"38.000","desc":"Filete de róbalo bañado en salsa con camarones.","recommended":false}]},{"id":"picadas","label":"PICADAS","bannerTitle":"PICADAS","bannerSubtitle":"Mordidita Típica para compartir","bannerClass":"banner-picadas","items":[{"name":"La Golosa","desc":"Pa' uno solo. Dos carnes, dos chorizos, yuca y plátano.","price":"30.000"},{"name":"La Cumplida","price":"45.000","desc":"Pa' dos. Dos carnes, cuatro chorizos, arepa, yuca y plátano.","recommended":false},{"name":"La Merquetengue","desc":"Gallinada. Una gallina asada, yuca, arepa, plátano y dos sopas.","price":"50.000","recommended":true},{"name":"La Reventona","price":"70.000","desc":"Pa' cuatro. Cuatro carnes, cuatro chorizos, arepa, yuca y plátano.","recommended":true}]},{"id":"pequenos","label":"PEQUEÑOS","bannerTitle":"PEQUEÑOS","bannerSubtitle":"Pequeños de la Tierrita","bannerClass":"banner-pequenos","items":[{"name":"Bandeja para el chinito","price":"20.000","desc":"Carne de res o pechuga, papas a la francesa y arroz.","recommended":false},{"name":"Trencito criollo","price":"16.000","desc":"3 chorizos asados o con melado, papas a la francesa y arroz.","recommended":false}]},{"id":"bebidas","label":"BEBIDAS","bannerTitle":"BEBIDAS","bannerSubtitle":"Consulta sabores disponibles con tu mesero","bannerClass":"banner-bebidas","items":[{"name":"Jugos naturales","price":"Consultar","desc":"En agua o en leche.","recommended":false},{"name":"Limonada natural","price":"Consultar","desc":"Refrescante limonada recién preparada.","recommended":false},{"name":"Gaseosas y agua","price":"Consultar","desc":"Variedad de gaseosas y agua embotellada.","recommended":false},{"name":"Cerveza nacional","price":"Consultar","desc":"Servida bien fría.","recommended":false}]}];
+
+    function loadMenuData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
+    }
+
+    let menuData = loadMenuData();
+    let onlyRecommended = false;
+    let editMode = false;
+    let editingDishRef = null;
+    let editingCatId = null;
+
+    const tabsContainer = document.getElementById('tabsContainer');
+    const menuContainer = document.getElementById('menuContainer');
+    const btnRecommended = document.getElementById('btnRecommended');
+    const btnRecommendedLabel = document.getElementById('btnRecommendedLabel');
+    const filterBanner = document.getElementById('filterBanner');
+    const filterBannerText = document.getElementById('filterBannerText');
+    const clearFilterBtn = document.getElementById('clearFilterBtn');
+    const editToolbar = document.getElementById('editToolbar');
+    const fabSearch = document.getElementById('fabSearch');
+
+    function persistMenu() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(menuData)); } catch (_) {}
+    }
+
+    function setEditMode(active) {
+      editMode = active;
+      document.body.classList.toggle('edit-mode', active);
+      editToolbar.classList.toggle('hidden', !active);
+      fabSearch.classList.toggle('hidden', active);
+      renderTabs();
+      renderMenu();
+    }
+
+    function renderTabs() {
+      const tabsHtml = menuData.map((cat, idx) => `
+        <button data-target="${cat.id}" class="tab-btn whitespace-nowrap px-3.5 py-3 text-xs tracking-wider uppercase text-[#7a6d62] font-semibold ${idx === 0 ? 'active' : ''}">
+          ${cat.label}
+        </button>
+      `).join('');
+
+      const addCatBtn = editMode ? `
+        <button id="addCategoryBtn" type="button" class="whitespace-nowrap px-3 py-1.5 ml-2 my-1.5 rounded-full bg-[#d45a28] text-white text-xs font-bold">
+          + Categoría
+        </button>
+      ` : '';
+
+      tabsContainer.innerHTML = tabsHtml + addCatBtn;
+
+      tabsContainer.querySelectorAll('button[data-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.target;
+          const el = document.getElementById(`sec-${targetId}`);
+          if (el) {
+            const navHeight = document.getElementById('categoryNav').offsetHeight;
+            const y = el.getBoundingClientRect().top + window.scrollY - navHeight - 10;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
+          setActiveTab(targetId);
+        });
+      });
+
+      const addBtn = document.getElementById('addCategoryBtn');
+      if (addBtn) addBtn.addEventListener('click', () => openEditCatModal(null));
+    }
+
+    function setActiveTab(id) {
+      tabsContainer.querySelectorAll('button[data-target]').forEach(btn => {
+        const isActive = btn.dataset.target === id;
+        btn.classList.toggle('active', isActive);
+        if (isActive) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+    }
+
+    function createDishCard(item, catId, itemIndex, categoryLabel) {
+      return `
+        <button type="button" data-cat-id="${catId}" data-item-index="${itemIndex}" data-cat-label="${encodeURIComponent(categoryLabel)}" class="dish-card relative rounded-2xl p-3.5 pt-4 text-center flex flex-col justify-between items-center h-full cursor-pointer">
+          ${item.recommended ? `<span class="absolute -top-2.5 right-2 bg-[#d45a28] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Recomendado</span>` : ''}
+          <div class="w-full">
+            <h3 class="font-display text-[13px] sm:text-sm font-extrabold text-[#d45a28] uppercase leading-snug">${item.name}</h3>
+            <p class="text-[11px] sm:text-xs text-[#6c5f55] mt-1.5 leading-snug line-clamp-2">${item.desc}</p>
+          </div>
+          <p class="text-sm font-extrabold text-[#2d241e] mt-3">${item.price}</p>
+        </button>
+      `;
+    }
+
+    function renderMenu() {
+      const html = menuData.map(cat => {
+        const indexedItems = cat.items.map((item, idx) => ({ item, idx }));
+        const filteredItems = onlyRecommended ? indexedItems.filter(x => x.item.recommended) : indexedItems;
+        if (filteredItems.length === 0 && !editMode) return '';
+
+        return `
+          <section id="sec-${cat.id}" data-section="${cat.id}" class="scroll-mt-16">
+            <div class="${cat.bannerClass || 'banner-especiales'} relative rounded-2xl h-20 sm:h-24 flex flex-col items-center justify-center text-center px-4 mb-4 shadow-sm border border-[#d45a28]/25">
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide uppercase text-white">${cat.bannerTitle}</h2>
+              ${cat.bannerSubtitle ? `<p class="text-[11px] text-[#f5efe4]/90 font-medium mt-0.5 line-clamp-1">${cat.bannerSubtitle}</p>` : ''}
+              ${editMode ? `<button type="button" data-edit-cat="${cat.id}" class="absolute top-2 right-2 bg-black/55 hover:bg-black/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Editar</button>` : ''}
+            </div>
+            ${cat.note && !onlyRecommended ? `<div class="bg-[#ece2d2] border border-[#dfd2bc] rounded-xl px-3.5 py-2.5 mb-3.5 text-[11px] sm:text-xs text-[#57493d] leading-relaxed">${cat.note}</div>` : ''}
+            <div class="grid grid-cols-2 gap-3">
+              ${filteredItems.map(({ item, idx }) => createDishCard(item, cat.id, idx, cat.label)).join('')}
+            </div>
+            ${editMode ? `<button type="button" data-add-dish="${cat.id}" class="mt-3 w-full py-2.5 rounded-xl border-2 border-dashed border-[#d45a28]/50 text-[#d45a28] font-bold text-xs hover:bg-[#d45a28]/10">+ Agregar plato a ${cat.label}</button>` : ''}
+          </section>
+        `;
+      }).join('');
+
+      menuContainer.innerHTML = html || `<div class="text-center py-12 text-[#6c5f55]"><p class="font-semibold">No hay platos recomendados en esta selección.</p></div>`;
+
+      menuContainer.querySelectorAll('.dish-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const catId = card.dataset.catId;
+          const idx = Number(card.dataset.itemIndex);
+          const cat = menuData.find(c => c.id === catId);
+          if (!cat || !cat.items[idx]) return;
+          if (editMode) openEditDishModal(catId, idx);
+          else openDishModal({ ...cat.items[idx], categoryLabel: cat.label });
+        });
+      });
+
+      menuContainer.querySelectorAll('[data-add-dish]').forEach(btn => {
+        btn.addEventListener('click', () => openEditDishModal(btn.dataset.addDish, null));
+      });
+      menuContainer.querySelectorAll('[data-edit-cat]').forEach(btn => {
+        btn.addEventListener('click', () => openEditCatModal(btn.dataset.editCat));
+      });
+      observeSections();
+    }
+
+    // Modales de edición
+    const editDishModal = document.getElementById('editDishModal');
+    const editDishCategory = document.getElementById('editDishCategory');
+    const editDishName = document.getElementById('editDishName');
+    const editDishPrice = document.getElementById('editDishPrice');
+    const editDishDesc = document.getElementById('editDishDesc');
+    const editDishRecommended = document.getElementById('editDishRecommended');
+    const deleteDishBtn = document.getElementById('deleteDishBtn');
+
+    function openEditDishModal(catId, itemIndex) {
+      editingDishRef = { catId, itemIndex };
+      editDishCategory.innerHTML = menuData.map(c => `<option value="${c.id}">${c.label}</option>`).join('');
+      editDishCategory.value = catId;
+      if (itemIndex !== null) {
+        const dish = menuData.find(c => c.id === catId).items[itemIndex];
+        document.getElementById('editDishModalTitle').textContent = 'Editar plato';
+        editDishName.value = dish.name;
+        editDishPrice.value = dish.price;
+        editDishDesc.value = dish.desc;
+        editDishRecommended.checked = Boolean(dish.recommended);
+        deleteDishBtn.classList.remove('hidden');
+      } else {
+        document.getElementById('editDishModalTitle').textContent = 'Agregar plato';
+        editDishName.value = '';
+        editDishPrice.value = '';
+        editDishDesc.value = '';
+        editDishRecommended.checked = false;
+        deleteDishBtn.classList.add('hidden');
+      }
+      editDishModal.classList.remove('hidden');
+    }
+
+    document.getElementById('closeEditDishModal').addEventListener('click', () => editDishModal.classList.add('hidden'));
+    document.getElementById('saveDishBtn').addEventListener('click', () => {
+      const name = editDishName.value.trim();
+      if (!name) return;
+      const newDish = {
+        name,
+        price: editDishPrice.value.trim() || '0',
+        desc: editDishDesc.value.trim(),
+        recommended: editDishRecommended.checked
+      };
+      const targetCat = menuData.find(c => c.id === editDishCategory.value);
+      if (!targetCat) return;
+      if (editingDishRef.itemIndex !== null) {
+        const oldCat = menuData.find(c => c.id === editingDishRef.catId);
+        if (oldCat && oldCat.id === targetCat.id) oldCat.items[editingDishRef.itemIndex] = newDish;
+        else {
+          if (oldCat) oldCat.items.splice(editingDishRef.itemIndex, 1);
+          targetCat.items.push(newDish);
+        }
+      } else {
+        targetCat.items.push(newDish);
+      }
+      persistMenu();
+      renderMenu();
+      editDishModal.classList.add('hidden');
+    });
+
+    deleteDishBtn.addEventListener('click', () => {
+      if (!editingDishRef || editingDishRef.itemIndex === null) return;
+      const cat = menuData.find(c => c.id === editingDishRef.catId);
+      if (cat) cat.items.splice(editingDishRef.itemIndex, 1);
+      persistMenu();
+      renderMenu();
+      editDishModal.classList.add('hidden');
+    });
+
+    const editCatModal = document.getElementById('editCatModal');
+    const editCatLabel = document.getElementById('editCatLabel');
+    const editCatTitle = document.getElementById('editCatTitle');
+    const editCatSubtitle = document.getElementById('editCatSubtitle');
+    const editCatNote = document.getElementById('editCatNote');
+    const deleteCatBtn = document.getElementById('deleteCatBtn');
+
+    function openEditCatModal(catId) {
+      editingCatId = catId;
+      if (catId) {
+        const cat = menuData.find(c => c.id === catId);
+        document.getElementById('editCatModalTitle').textContent = 'Editar categoría';
+        editCatLabel.value = cat.label;
+        editCatTitle.value = cat.bannerTitle;
+        editCatSubtitle.value = cat.bannerSubtitle || '';
+        editCatNote.value = cat.note || '';
+        deleteCatBtn.classList.toggle('hidden', menuData.length <= 1);
+      } else {
+        document.getElementById('editCatModalTitle').textContent = 'Nueva categoría';
+        editCatLabel.value = '';
+        editCatTitle.value = '';
+        editCatSubtitle.value = '';
+        editCatNote.value = '';
+        deleteCatBtn.classList.add('hidden');
+      }
+      editCatModal.classList.remove('hidden');
+    }
+
+    document.getElementById('closeEditCatModal').addEventListener('click', () => editCatModal.classList.add('hidden'));
+    document.getElementById('saveCatBtn').addEventListener('click', () => {
+      const label = editCatLabel.value.trim().toUpperCase();
+      if (!label) return;
+      if (editingCatId) {
+        const cat = menuData.find(c => c.id === editingCatId);
+        if (cat) {
+          cat.label = label;
+          cat.bannerTitle = (editCatTitle.value.trim() || label).toUpperCase();
+          cat.bannerSubtitle = editCatSubtitle.value.trim();
+          cat.note = editCatNote.value.trim();
+        }
+      } else {
+        const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36);
+        menuData.push({
+          id: slug,
+          label,
+          bannerTitle: (editCatTitle.value.trim() || label).toUpperCase(),
+          bannerSubtitle: editCatSubtitle.value.trim(),
+          bannerClass: 'banner-especiales',
+          note: editCatNote.value.trim(),
+          items: []
+        });
+      }
+      persistMenu();
+      renderTabs();
+      renderMenu();
+      editCatModal.classList.add('hidden');
+    });
+
+    deleteCatBtn.addEventListener('click', () => {
+      if (!editingCatId || menuData.length <= 1) return;
+      menuData = menuData.filter(c => c.id !== editingCatId);
+      persistMenu();
+      renderTabs();
+      renderMenu();
+      editCatModal.classList.add('hidden');
+    });
+
+    document.getElementById('toggleEditFooterBtn').addEventListener('click', () => setEditMode(true));
+    document.getElementById('exitEditBtn').addEventListener('click', () => setEditMode(false));
+    document.getElementById('resetMenuBtn').addEventListener('click', () => {
+      menuData = JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
+      persistMenu();
+      renderTabs();
+      renderMenu();
+    });
+
+    document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('body').classList.remove('edit-mode');
+      clone.querySelector('#editToolbar')?.classList.add('hidden');
+      const serializedData = JSON.stringify(menuData).replace(/</g, '\\u003c');
+      let html = '<!DOCTYPE html>\n' + clone.outerHTML;
+      html = html.replace(
+        /const DEFAULT_MENU_DATA = \[[\s\S]*?\n    \];/,
+        `const DEFAULT_MENU_DATA = ${serializedData};`
+      );
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Modales de vista y búsqueda
+    const dishModal = document.getElementById('dishModal');
+    function openDishModal(dish) {
+      document.getElementById('modalBadge').classList.toggle('hidden', !dish.recommended);
+      document.getElementById('modalCategory').textContent = dish.categoryLabel || '';
+      document.getElementById('modalTitle').textContent = dish.name;
+      document.getElementById('modalDescription').textContent = dish.desc;
+      const priceEl = document.getElementById('modalPrice');
+      const isConsult = !dish.price || dish.price === '---' || dish.price.toLowerCase() === 'consultar';
+      priceEl.textContent = isConsult ? 'Consultar con el mesero' : `$${dish.price}`;
+      document.getElementById('modalWhatsApp').href = `https://wa.me/573227308859?text=${encodeURIComponent(`Hola Restaurante Las Lomas de Berleo, me interesa pedir: ${dish.name} ($${dish.price}).`)}`;
+      dishModal.classList.remove('hidden');
+    }
+    document.getElementById('closeDishModal').addEventListener('click', () => dishModal.classList.add('hidden'));
+    dishModal.addEventListener('click', (e) => { if (e.target === dishModal) dishModal.classList.add('hidden'); });
+
+    const contactModal = document.getElementById('contactModal');
+    document.getElementById('btnContact').addEventListener('click', () => contactModal.classList.remove('hidden'));
+    document.getElementById('closeContactModal').addEventListener('click', () => contactModal.classList.add('hidden'));
+    contactModal.addEventListener('click', (e) => { if (e.target === contactModal) contactModal.classList.add('hidden'); });
+
+    function toggleRecommended() {
+      onlyRecommended = !onlyRecommended;
+      btnRecommended.setAttribute('aria-pressed', String(onlyRecommended));
+      btnRecommendedLabel.textContent = onlyRecommended ? 'Viendo Recomendados' : 'Recomendados';
+      filterBanner.classList.toggle('hidden', !onlyRecommended);
+      filterBannerText.textContent = 'Mostrando solo platos recomendados';
+      renderMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    btnRecommended.addEventListener('click', toggleRecommended);
+    clearFilterBtn.addEventListener('click', () => { if (onlyRecommended) toggleRecommended(); });
+
+    const searchModal = document.getElementById('searchModal');
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+
+    function renderSearchResults(query) {
+      const q = query.trim().toLowerCase();
+      const flat = [];
+      menuData.forEach(cat => cat.items.forEach((item, idx) => flat.push({ item, catId: cat.id, idx, categoryLabel: cat.label })));
+      const matches = q ? flat.filter(d => d.item.name.toLowerCase().includes(q) || d.item.desc.toLowerCase().includes(q) || d.categoryLabel.toLowerCase().includes(q)) : flat.slice(0, 6);
+      if (!matches.length) {
+        searchResults.innerHTML = `<p class="col-span-2 text-center text-sm text-[#6c5f55] py-6">No encontramos platos para "${query}".</p>`;
+        return;
+      }
+      searchResults.innerHTML = matches.map(m => createDishCard(m.item, m.catId, m.idx, m.categoryLabel)).join('');
+      searchResults.querySelectorAll('.dish-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const cat = menuData.find(c => c.id === card.dataset.catId);
+          const item = cat?.items[Number(card.dataset.itemIndex)];
+          searchModal.classList.add('hidden');
+          if (item) openDishModal({ ...item, categoryLabel: cat.label });
+        });
+      });
+    }
+    fabSearch.addEventListener('click', () => { searchModal.classList.remove('hidden'); searchInput.value = ''; renderSearchResults(''); setTimeout(() => searchInput.focus(), 60); });
+    document.getElementById('closeSearch').addEventListener('click', () => searchModal.classList.add('hidden'));
+    searchModal.addEventListener('click', (e) => { if (e.target === searchModal) searchModal.classList.add('hidden'); });
+    searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
+
+    let observer;
+    function observeSections() {
+      if (observer) observer.disconnect();
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) setActiveTab(entry.target.dataset.section); });
+      }, { root: null, rootMargin: '-100px 0px -65% 0px', threshold: 0 });
+      document.querySelectorAll('main section').forEach(sec => observer.observe(sec));
+    }
+
+    renderTabs();
+    renderMenu();
+  </script>
+
+</body></html>
